@@ -121,7 +121,8 @@ If the error list is visible, hide it.  Otherwise, show it."
         indent-tabs-mode nil))
 
 (use-package haskell-mode
-  :mode "\\.l?hs\\'"
+  :mode "\\.hs\\'"
+  :mode ("\\.lhs\\'" . haskell-literate-mode)
   :hook ((haskell-mode . my/haskell-mode-hooks)
          (ghci-script-mode . my/no-auto-fill))
   :diminish (interactive-haskell-mode)
