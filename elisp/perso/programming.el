@@ -385,7 +385,7 @@ If the error list is visible, hide it.  Otherwise, show it."
 
 ;; use ipython as interactive python shell
 (setq python-shell-interpreter "ipython3"
-      python-shell-interpreter-args "-i")
+      python-shell-interpreter-args "")
 
 ;;;; perl5
 (add-hook 'perl-mode-hook #'flycheck-mode)
