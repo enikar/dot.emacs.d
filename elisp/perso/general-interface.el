@@ -1264,7 +1264,11 @@ targets."
       (my/replace-hook
        'dired-mode-hook
        #'doom-modeline-set-project-modeline
-       #'doom-modeline-set-my/project-modeline)))
+       #'doom-modeline-set-my/project-modeline)
+      ;; remove flycheck status. flycheck already show its status
+      ;; it is useless to add one.
+      (defun doom-modeline--flycheck-render(x) nil)))
+
   ;; Turn around for not truncating the mode-line
   ;;(set-face-attribute 'mode-line nil :font "DejaVu Sans 14")
   (set-face-attribute 'mode-line nil :font "Noto Sans 18")
