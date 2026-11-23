@@ -64,6 +64,9 @@ If the error list is visible, hide it.  Otherwise, show it."
                                         haskell-ghc
                                         haskell-stack-ghc))
           (flycheck-mode-line-prefix "E|W")
+;;          (flycheck-mode-line-success-indicator "")
+          ;; in case doom-modeline unset it.
+          (flycheck-mode-line '(:eval (flycheck-mode-line-status-text)))
           (flycheck-python-flake8-executable "python3")
           (flycheck-python-pycompile-executable "python3")
           (flycheck-shellcheck-follow-sources nil)

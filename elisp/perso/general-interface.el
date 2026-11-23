@@ -1267,7 +1267,14 @@ targets."
        #'doom-modeline-set-my/project-modeline)
       ;; remove flycheck status. flycheck already show its status
       ;; it is useless to add one.
-      (defun doom-modeline--flycheck-render(x) nil)))
+      (remove-hook 'flycheck-status-changed-functions #'doom-modeline-update-flycheck)
+      (remove-hook 'window-state-change-functions #'doom-modeline-update-flycheck)
+      ;; make the same for flymake which I don't use for now
+      (remove-hook 'window-state-change-functions #'doom-modeline-update-flymake)
+      (advice-remove 'flymake--handle-report #'doom-modeline--flymake-report)
+      (setq flymake-mode-line-format '(" " flymake-mode-line-title flymake-mode-line-exception
+ flymake-mode-line-counters))
+      ))
 
   ;; Turn around for not truncating the mode-line
   ;;(set-face-attribute 'mode-line nil :font "DejaVu Sans 14")
