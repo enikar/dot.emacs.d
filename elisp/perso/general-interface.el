@@ -194,8 +194,8 @@ The command returns the map with the newly installed bindings."
 (savehist-mode 1)
 (minibuffer-depth-indicate-mode 1)
 (tooltip-mode -1)
-(global-visual-line-mode 1)
-(global-visual-wrap-prefix-mode 1)
+(global-visual-line-mode -1)
+(global-visual-wrap-prefix-mode -1)
 (winner-mode 1)
 (auto-save-visited-mode 1)
 
