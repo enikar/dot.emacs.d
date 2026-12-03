@@ -239,6 +239,7 @@ If the error list is visible, hide it.  Otherwise, show it."
 ;;;; ruby
 ;; TODO: de nouveau essayer realgud-byebug.
 ;; Il ne faut pas utiliser :realgud:byebug mais M-x realgud:byebug
+;; they doesn't work… I give up for the moment.
 (use-package evil-ruby-text-objects
   :commands (evil-ruby-text-objects-mode))
 
@@ -281,12 +282,6 @@ If the error list is visible, hide it.  Otherwise, show it."
   ;;:defer t
   :hook (ruby-mode . ruby-end-mode)
   :diminish (ruby-end-mode))
-
-(use-package realgud-pry
-  :commands (realgud:pry))
-
-(use-package realgud-byebug
-  :commands (realgud:byebug))
 
 (use-package yard-mode
   :diminish (yard-mode)
