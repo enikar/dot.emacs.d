@@ -135,7 +135,7 @@ If the error list is visible, hide it.  Otherwise, show it."
     (push 'haskell-debug-mode my/mode-in-emacs-state)
     (setq haskell-process-args-ghci '("+RTS" "-M5G" "-RTS" "-ferror-spans")
           haskell-process-log t
-          haskell-compile-command "ghc -Wall -ferror-spans -fforce-recomp -c --make %s"
+          haskell-compile-command "ghc -Wall -ferror-spans -fforce-recomp -Wno-x-partial -c --make %s"
           haskell-process-suggest-hoogle-imports t
           haskell-process-suggest-remove-import-lines t
           haskell-process-suggest-restart nil)
