@@ -1617,18 +1617,9 @@ argument, query for word to search."
              svg-lib-date)
   :custom (svg-lib-icons-dir (my/put-this-in-var "svg-lib")))
 
-(use-package pdf-tools
-  :mode ("\\.[pP][dD][fF]\\'" . pdf-view-mode)
-  :init
-  (my/add-hooks
-   'pdf-view-mode
-   #'pdf-misc-size-indication-minor-mode-hook
-   #'pdf-isearch-minor-mode
-   #'pdf-misc-context-menu-minor-mode
-   #'pdf-links-minor-mode
-   #'pdf-cache-prefetch-minor-mode
-   #'pdf-history-minor-mode-map))
-
+(use-package emureader
+  :mode ("\\.pdf\\'" . emureader-mode)
+  :init (push 'emureader-mode my/mode-in-emacs-state))
 
 ;; setinngs to optimize speed up vterm from:
 ;; https://www.jamescherti.com/emacs-terminal-performance-vterm-eat-ansi-term-ghostel/
