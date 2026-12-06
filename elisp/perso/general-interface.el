@@ -951,7 +951,8 @@ See the function `my/evil-mc-mode'.")
           "b"  #'consult-project-buffer)
         (general-def
           :keymaps 'isearch-mode-map
-          "M-s e"  #'consult-isearch-history)
+          "M-s e"  #'consult-isearch-history
+          "M-l"    #'consult-line)
         (prefix-c-xt "r"  #'consult-recent-file)
         (leader-ala-vim
           "/"   #'consult-line
