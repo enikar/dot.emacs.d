@@ -54,6 +54,7 @@
 (require 'eyebrowse)
 ;;(require 'dash)
 (require 'general)
+(require 'general-interface)
 
 ;; I just copy/paste code from eyebrowse and adapt
 ;; the method in eyebrowse--format-slot and eyebrowse--read-slot.
@@ -93,7 +94,7 @@ slot to switch to."
                            (evil-eb--read-slot))))
   (eyebrowse-switch-to-window-config c))
 
-(declare-function 'multi-keymap-set "general-interface")
+;; (declare-function 'multi-keymap-set "general-interface")
 ;; TODO: functions to open a new file in new window config (Z E)
 ;; and to swith to a buffer in a new window config (Z B)
 ;; Finaly, I built a keymap. It's simpler.
@@ -144,16 +145,24 @@ slot to switch to."
 
 (declare-function 'dired-do-compress "dired-aux")
 (with-eval-after-load 'dired-aux
-  (if (boundp 'dired-mode-map)
-      (progn
+  (when (boundp 'dired-mode-map)
         (general-def dired-mode-map "V" #'dired-do-compress)
         (general-unbind dired-mode-map "Z")
-        (evil-eb-update-map dired-mode-map))))
+        (evil-eb-update-map dired-mode-map)))
 
 (with-eval-after-load 'man
   (if (boundp 'Man-mode-map)
       (evil-eb-update-map Man-mode-map)))
 
+(with-eval-after-load 'emureader
+  (when (boundp 'emureader-mode-map)
+    (evil-eb-update-map emureader-mode-map)
+    (multi-keymap-set
+     emureader-mode-map
+     `("j" . ,#'emureader-scroll-down-or-next-page)
+     `("k" . ,#'emureader-scroll-up-or-prev-page)
+     `("l" . ,#'emureader-scroll-right)
+     `("h" . ,#'emureader-scroll-left))))
 
 (defun evil-eb-ibuffer-mode-bindings ()
   (if (boundp 'ibuffer-mode-map)
@@ -196,12 +205,11 @@ slot to switch to."
 ;; Add some shortcut to the packages-menu-mode (list-packages)
 ;; in his map (package-menu-mode-map). We use package-menu-mode-hook.
 (defun evil-eb-package-menu-bindings ()
-  (if (boundp 'package-menu-mode-map)
-      (progn
+  (when (boundp 'package-menu-mode-map)
         (evil-eb-update-map package-menu-mode-map)
         (evil-eb-add-vim-compat package-menu-mode-map)
         (keymap-set package-menu-mode-map "$" #'end-of-line)
-        (keymap-set package-menu-mode-map "^" #'beginning-of-line))))
+        (keymap-set package-menu-mode-map "^" #'beginning-of-line)))
 
 (add-hook 'package-menu-mode-hook #'evil-eb-package-menu-bindings)
 
