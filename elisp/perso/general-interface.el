@@ -627,7 +627,8 @@ See the function `my/evil-mc-mode'.")
   :init
   ;;(general-def "M-;" #'comment-dwim) ;; this is the default binding.
   (leader-ala-vim
-    ";"  #'evilnc-comment-operator
+    ;; ";"  #'evilnc-comment-operator
+    ";" #'comment-dwim
     "c" '(:ignore t :wk "Comments")
     "c c" #'evilnc-copy-and-comment-lines
     "c d" #'comment-dwim
@@ -635,6 +636,7 @@ See the function `my/evil-mc-mode'.")
     "c l" #'evilnc-quick-comment-or-uncomment-to-the-line
     "c p" #'evilnc-comment-or-uncomment-paragraphs
     "c r" #'comment-or-uncomment-region
+    "c s" #'evilnc-comment-operator
     "c v" #'evilnc-toggle-invert-comment-line-by-line))
 
 (use-package nocomments-mode
