@@ -290,8 +290,22 @@ If the error list is visible, hide it.  Otherwise, show it."
 ;;;; Crystal
 (use-package crystal-mode
   :mode "\\.cr\\'"
-  :hook (crystal-mode . evil-ruby-text-objects-mode))
-  ;; :init (push '("crystal" . #'crystal-mode) interpreter-mode-alist))
+  :init (my/add-hooks 'crystal-mode-hook
+                      #'evil-ruby-text-objects-mode
+                      #'flycheck-mode)
+  :config
+  (require 'flycheck-crystal)
+  (require 'inf-crystal)
+  (setopt inf-crystal-interpreter "ic")
+  (setopt inf-crystal-prompt "ic([0-9]\\(\\.[0-9]+\\)+) >")
+  (require 'crystal-playground))
+
+(use-package flycheck-crystal
+  :defer t)
+(use-package inf-crystal
+  :defer t)
+(use-package crystal-playground
+  :defer t)
 
 ;;;; ocaml
 (use-package tuareg
