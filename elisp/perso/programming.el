@@ -362,7 +362,6 @@ If the error list is visible, hide it.  Otherwise, show it."
           (geiser-guile-warning-level 'high)
   :hook (scheme-mode . flycheck-mode)
   :defines (geiser-active-implementations)
-  :init (setq scheme-program-name "guile")
   :config
   (progn
     (setq geiser-active-implementations '(guile))
@@ -372,13 +371,7 @@ If the error list is visible, hide it.  Otherwise, show it."
 
 (use-package racket-mode
   :mode "\\.rkt\\'"
-  :hook (racket-mode . racktet-xp-mode)
-  :config (require 'racket-xp)
-          (require 'geiser-racket))
-
-(use-package geiser-racket
-  :defer t)
-
+  :hook (racket-mode . racket-xp-mode))
 
 ;;;; Fennel language: extension .fnl
 (use-package fennel-mode
