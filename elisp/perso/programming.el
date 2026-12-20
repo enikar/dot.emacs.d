@@ -474,6 +474,7 @@ If the error list is visible, hide it.  Otherwise, show it."
   (setq tab-width 8))
 (add-hook 'shell-mode-hook #'my/set-tab-width-to-8)
 
+(setopt ielm-history-file-name (my/put-this-in-var "ielm-history.eld"))
 
 ;;;; gforth
 (push (emacs-dir-subdirectory "elisp/gforth") load-path)
