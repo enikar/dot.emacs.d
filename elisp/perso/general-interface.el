@@ -1109,7 +1109,8 @@ targets."
   ;; (global-corfu-mode))
   :hook (after-init . global-corfu-mode)
   :config (require 'kind-icon)
-          (push #'kind-icon-margin-formatter corfu-margin-formatters))
+  (push #'kind-icon-margin-formatter corfu-margin-formatters))
+
 
 ;;  ** need to change the corfu--state-vars to corfu--initial-state in corfu-prescient
 (use-package corfu-prescient
@@ -1685,7 +1686,8 @@ argument, query for word to search."
    (push 'vterm-mode my/mode-in-emacs-state))
 
 (use-package eshell-vterm
-  :hook (eshell-mode . eshell-vterm-mode))
+  :init (my/add-hooks 'eshell-mode-hook #'eshell-vterm-mode #'corfu-mode))
+  ;; :hook (eshell-mode . eshell-vterm-mode))
 
 (use-package shell-pop
   :defer t
