@@ -34,6 +34,12 @@
 (set-charset-priority 'unicode)
 (prefer-coding-system 'utf-8-unix)
 
+;; remove the auto-loading of vhdl-mode…
+;; (let ((vhdl-assoc (assoc "\\.vhdl?\\'" auto-mode-alist)))
+;;   (setq auto-mode-alist (delete vhdl-assoc auto-mode-alist)))
+(setq auto-mode-alist (rassq-delete-all 'vhdl-mode auto-mode-alist))
+
+
 (defvar-local my/emacs-var-dir
   (emacs-dir-subdirectory "var"))
 
