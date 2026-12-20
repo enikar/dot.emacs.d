@@ -368,10 +368,17 @@ If the error list is visible, hide it.  Otherwise, show it."
     (require 'flycheck-guile)
     (require 'geiser-guile)))
 
+(defun my/racket-mode-hook ()
+  (keymap-set racket-mode-map
+              "C-c C-c"
+              #'racket-run-and-switch-to-repl)
+  (racket-xp-mode))
+
 
 (use-package racket-mode
   :mode "\\.rkt\\'"
-  :hook (racket-mode . racket-xp-mode))
+  :hook  (racket-mode . my/racket-mode-hook)
+  :init (setopt racket-doc-index-directory (my/put-this-in-var "racket-mode")))
 
 ;;;; Fennel language: extension .fnl
 (use-package fennel-mode
