@@ -11,7 +11,7 @@
   (expand-file-name name user-emacs-directory))
 
 (push (emacs-dir-subdirectory "themes") custom-theme-load-path)
-(load-theme 'tsdh-modified t)
+(load-theme 'enikar t)
 
 ;;;; Packages stuff
 (setq package-user-dir (emacs-dir-subdirectory "elpa"))
