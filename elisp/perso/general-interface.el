@@ -910,7 +910,7 @@ See the function `my/evil-mc-mode'.")
         (cancel-timer timer)))))
 
 (use-package consult
-  :custom (completion-in-region-function #'consult-completion-in-region)
+  :custom ;;(completion-in-region-function #'consult-completion-in-region)
           (xref-show-xrefs-function #'consult-xref)
           (xref-show-definitions-function #'consult-xref)
           ;;(consult-project-function #'(lambda (_) (locate-dominating-file "." ".git")))
