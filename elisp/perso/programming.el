@@ -302,8 +302,11 @@ If the error list is visible, hide it.  Otherwise, show it."
 
 (use-package flycheck-crystal
   :defer t)
+
 (use-package inf-crystal
-  :defer t)
+  :defer t
+  :init (push 'inf-crystal-mode my/mode-in-emacs-state))
+
 (use-package crystal-playground
   :defer t)
 
@@ -315,9 +318,11 @@ If the error list is visible, hide it.  Otherwise, show it."
 (use-package merlin
   :custom-face (merlin-type-face ((t (:inherit caml-types-expr-face :background "MistyRose4"))))
   :hook ((tuareg-mode caml-mode) . merlin-mode)
-  :init (setq merlin-command 'opam))
-(use-package merlin-eldoc)
+  :init (setq merlin-command 'opam)
+  :config (require 'merlin-eldoc))
 
+(use-package merlin-eldoc
+  :defer t)
 
 (use-package flycheck-ocaml
   :hook (tuareg-mode . flycheck-mode)
@@ -332,12 +337,14 @@ If the error list is visible, hide it.  Otherwise, show it."
          (caml-mode . ocp-indent-caml-mode-setup)))
 
 (use-package utop
-  :commands (utop))
+  :commands (utop)
+  :init (push 'utop-mode my/mode-in-emacs-state))
 
 ;;;; common lisp
 (use-package slime
   :hook ((lisp-mode . slime-mode))
   :diminish (slime-autodoc-mode)
+  :init (push 'slime-repl-mode my/mode-in-emacs-state)
   :config
   (setq slime-lisp-implementations
         '((sbcl ("sbcl" "--core" "/enikar/lang/lisp/sbcl/sbcl.core-for-slime" "--dynamic-space-size" "2000")
@@ -361,6 +368,7 @@ If the error list is visible, hide it.  Otherwise, show it."
           (geiser-guile-manual-lookup-other-window-p t)
           (geiser-guile-warning-level 'high)
   :hook (scheme-mode . flycheck-mode)
+  :init (push 'geiser-repl-mode my/mode-in-emacs-state)
   :defines (geiser-active-implementations)
   :config
   (progn
