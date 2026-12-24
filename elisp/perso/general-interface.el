@@ -425,6 +425,7 @@ Uses a buffer not visible in windows."
       (multi-keymap-set
        dired-mode-map
        `("C-c C-d" "dired-subtree" . ,map)
+       `("C-c C-o" . ,#'dired-omit-mode)
        `("i" . ,#'dired-subtree-insert))))
 
 (add-hook 'dired-mode-hook #'my/dired-mode-settings)
