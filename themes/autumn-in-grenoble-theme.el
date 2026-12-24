@@ -1,6 +1,6 @@
-;;; enikar-theme.el --- enikar theme -*- lexical-binding: t -*-
+;;; autunm-in-grenoble-theme.el --- Autumn in Grenoble theme -*- lexical-binding: t -*-
 
-;; Author: Tassilo Horn
+;; Author: enikar
 ;; Keywords: theme
 ;; version 0.0.1
 
@@ -9,11 +9,11 @@
 
 ;;; Code:
 
-(deftheme enikar
+(deftheme autumn-in-grenoble
   "An autunm mood theme by enikar.")
 
 (custom-theme-set-faces
- 'enikar
+ 'autumn-in-grenoble
  '(aw-leading-char-face ((t (:background "gray30" :foreground "red" :weight bold))))
  '(cursor ((t (:background "orange"))))
  '(default ((t (:background "gray15" :foreground "white smoke"))))
@@ -111,6 +111,6 @@
  '(widget-field ((t (:box (:line-width 2 :color "grey75" :style pressed-button)))))
  '(window-number-face ((t (:foreground "red" :weight bold)))))
 
-(provide-theme 'enikar)
+(provide-theme 'autumn-in-grenoble)
 
-;;; tsdh-modified-theme.el ends here
+;;; autumn-in-grenoble-them.el ends here
