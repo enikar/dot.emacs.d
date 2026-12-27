@@ -160,7 +160,7 @@ The command returns the map with the newly installed bindings."
       desktop-base-file-name "emacs-desktop.el"
       desktop-base-lock-name "emacs-desktop.lock"
       desktop-dirname (my/put-this-in-var "")
-      desktop-path `("." ,(my/put-this-in-var ""))
+      desktop-path `(,(my/put-this-in-var ""))
 ;;;; Tramp
       tramp-default-method "ssh"
       tramp-auto-save-directory (expand-file-name "autosave" my/tvd)
