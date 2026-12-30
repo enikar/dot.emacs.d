@@ -379,15 +379,17 @@ If the error list is visible, hide it.  Otherwise, show it."
 (defun my/racket-mode-settings ()
   (racket-xp-mode)
   ;;(setopt racket-xp-eldoc-level 'minimal)
+  (setopt racket-shell-or-terminal-function #'racket-vterm)
   (general-def racket-mode-map
     "C-c C-c" #'racket-run-and-switch-to-repl))
 
 (use-package racket-mode
   :mode "\\.rkt\\'"
   :hook (racket-mode . my/racket-mode-settings)
-  ;;:hook (racket-repl-mode . evil-emacs-state)
   :init (setopt racket-doc-index-directory (my/put-this-in-var "racket-mode")
-                racket-repl-command-file (my/put-this-in-var "racket-mode/repl.rkt"))
+                racket-repl-command-file (my/put-this-in-var "racket-mode/repl.rkt")
+                racket-repl-history-directory (my/put-this-in-var "racket-mode")
+                racket-documentation-search-location "file:///enikar/doc/scheme/docs.racket-lang.org/search/index.html?q=%s")
   (push 'racket-repl-mode my/mode-in-emacs-state))
 
 ;;;; Fennel language: extension .fnl
